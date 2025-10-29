@@ -1,0 +1,77 @@
+package Com.Servlet_classes;
+
+import java.io.IOException;
+import java.io.InputStream;
+import java.io.PrintWriter;
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.SQLException;
+import java.util.Properties;
+
+import com.mysql.cj.jdbc.MysqlDataSource;
+
+import jakarta.servlet.GenericServlet;
+import jakarta.servlet.ServletException;
+import jakarta.servlet.ServletRequest;
+import jakarta.servlet.ServletResponse;
+import jakarta.servlet.annotation.WebServlet;
+
+@WebServlet("/Save")
+public class SaveServlet extends GenericServlet {
+
+    @Override
+    public void service(ServletRequest req, ServletResponse res) throws ServletException, IOException {
+
+        // Load properties file from webapp root
+        InputStream in = getServletContext().getResourceAsStream("/db.property.txt");
+        if (in == null) {
+            throw new IOException("db.property.txt file not found in webapp root");
+        }
+
+        Properties pr = new Properties();
+        pr.load(in);
+
+        String url = pr.getProperty("url");
+        String username = pr.getProperty("username");   // <-- key must match property file
+        String pass = pr.getProperty("password");
+
+        MysqlDataSource ds = new MysqlDataSource();
+        ds.setUrl(url);
+        ds.setUser(username);
+        ds.setPassword(pass);
+
+        res.setContentType("text/html");
+        PrintWriter out = res.getWriter();
+
+        // Fetch form data
+        String name = req.getParameter("name");
+        String birth = req.getParameter("birth");
+        String email = req.getParameter("email");
+        String password = req.getParameter("password");
+        String confirm = req.getParameter("confirm");
+
+        if (password != null && password.equals(confirm)) {
+            try (Connection connection = ds.getConnection();
+                 PreparedStatement ps = connection.prepareStatement(
+                         "INSERT INTO register_form (name, birth, email, password) VALUES (?, ?, ?, ?)")) {
+
+                ps.setString(1, name);
+                ps.setString(2, birth);
+                ps.setString(3, email);
+                ps.setString(4, password);
+
+                int rows = ps.executeUpdate();
+                if (rows > 0) {
+                    out.print("<h3>Successfully registered!</h3>");
+                } else {
+                    out.print("<h3>Failed to register!</h3>");
+                }
+            } catch (SQLException e) {
+                e.printStackTrace();
+                out.print("<h3>Database error: " + e.getMessage() + "</h3>");
+            }
+        } else {
+            out.print("<h3>Password mismatch!</h3>");
+        }
+    }
+}

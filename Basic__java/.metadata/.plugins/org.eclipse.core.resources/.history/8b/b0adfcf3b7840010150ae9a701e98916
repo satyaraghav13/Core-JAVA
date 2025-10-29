@@ -1,0 +1,65 @@
+/**
+ * Defines a custom thread by extending the built-in Thread class.
+ * This allows us to specify the thread's behavior.
+ */
+class MyThread3 extends Thread {
+
+	/**
+	 * Constructor to create a MyThread object with a specific name.
+	 * @param name The name to be assigned to this thread.
+	 */
+	public MyThread3(String name) {
+		// Calls the parent Thread class's constructor to set the thread's name.
+		super(name);
+	}
+
+	/**
+	 * The run() method contains the code that will be executed when the thread starts.
+	 * This is the entry point for the new thread's execution.
+	 */
+	@Override
+	public void run() {
+
+		// Gets a reference to the currently executing thread (which is this MyThread instance).
+		Thread t = Thread.currentThread();
+		
+		// Prints the name of this thread ("ABC" as set in the constructor).
+		System.out.println(t.getName());
+	}
+
+}
+
+public class Thread__3__type__1 {
+
+	/**
+	 * The main method is the entry point of the application.
+	 * It is executed by the default "main" thread.
+	 */
+	public static void main(String[] args) {
+
+		// Get a reference to the thread executing the main method.
+		Thread t = Thread.currentThread();
+		
+		// Print the default name of the main thread, which is "main".
+		System.out.println(t.getName());
+		
+		// Change the name of the main thread to "Sudhir".
+		t.setName("Sudhir");
+
+		// Create an instance (object) of our custom MyThread class.
+		// We pass "ABC" to its constructor, setting its name.
+		MyThread3 myThread = new MyThread3("ABC");
+
+		// The start() method begins the execution of 'myThread'.
+		// The Java Virtual Machine (JVM) calls the run() method of this thread.
+		// The main thread continues its execution without waiting for myThread to finish.
+		myThread.start();
+
+		// This line will cause an ArithmeticException because division by zero is illegal.
+		// This exception will terminate the "main" thread. However, the "myThread"
+		// (child thread) is independent and may still complete its execution.
+		System.out.println(10/0);
+
+	}
+
+}

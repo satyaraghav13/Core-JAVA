@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Home page</title>
+</head>
+<body>
+    
+  header part
+  <div>
+        <a href="">Home</a>
+        <a href="">futures</a>
+        <a href="">Trade</a>
+        <a href="">Assets</a>
+  </div> 
+ 
+  
+  
+    <input><
+    
+    
+</body>
+</html>

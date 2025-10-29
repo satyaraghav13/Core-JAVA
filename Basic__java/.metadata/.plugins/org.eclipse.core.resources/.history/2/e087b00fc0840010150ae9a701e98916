@@ -1,0 +1,69 @@
+class Display1 {
+	
+	volatile int a=10;
+
+	synchronized static void wish(String name) {
+
+		for (int i = 1; i <= 5; i++) {
+			System.out.print("Good Morning ");
+			try {
+				Thread.sleep(1000);
+			} catch (InterruptedException e) {
+				e.printStackTrace();
+			}
+			System.out.println(name);
+		}
+
+	}
+	
+
+	 synchronized void wish1(String name) {
+
+		for (int i = 1; i <= 5; i++) {
+			System.out.print("Good Morning ");
+			try {
+				Thread.sleep(1000);
+			} catch (InterruptedException e) {
+				e.printStackTrace();
+			}
+			System.out.println(name +" "+ Thread.currentThread().getName());
+		}
+
+	}
+
+}
+
+class MyThread11 extends Thread {
+
+	Display d;
+	String name;
+
+	public MyThread1(Display d, String name) {
+		this.d = d;
+		this.name = name;
+	}
+
+	@Override
+	public void run() {
+		d.wish(name);
+	
+	}
+
+}
+
+public class thread___voilatile {
+
+	public static void main(String[] args) {
+
+		Display d = new Display();
+
+		MyThread t1 = new MyThread(d, "Supriya");
+		t1.start();
+
+		MyThread t2 = new MyThread(d, "Sudhir");
+		t2.start();
+		
+//		d.wish1("Dev");
+	}
+
+}

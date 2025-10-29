@@ -1,0 +1,10 @@
+INDEX VERSION 1.4+C:\Users\satya\Desktop\FULL STACK JAVA DEVELOPER\.metadata\.plugins\org.eclipse.wst.jsdt.core\indexes
+2731079380.index
+2050467254.index
+4059450092.index
+2263972474.index
+3081833486.index
+2095133043.index
+1871896399.index
+2924645371.index
+3454384276.index

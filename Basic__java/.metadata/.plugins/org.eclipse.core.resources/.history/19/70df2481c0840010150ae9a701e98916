@@ -1,0 +1,57 @@
+
+class Display {
+
+	void wish(String name) {
+		for (int i = 1; i <= 5; i++) {
+			System.out.print("Good Morning ");
+			try {
+				Thread.sleep(1000);
+			} catch (InterruptedException e) {
+				e.printStackTrace();
+			}
+			
+			synchronized (this) {
+				System.out.print("Good Evening ");
+
+				System.out.println(name);
+			}
+
+		}
+
+	}
+
+}
+
+class MyThread12 extends Thread {
+
+	Display d;
+	String name;
+
+	public MyThread12(Display d, String name) {
+		this.d = d;
+		this.name = name;
+	}
+
+	@Override
+	public void run() {
+		d.wish(name);
+
+	}
+
+}
+
+public class Test {
+
+	public static void main(String[] args) {
+
+		Display d = new Display();
+
+		MyThread12 t1 = new MyThread12(d, "Supriya");
+		t1.start();
+
+		MyThread12 t2 = new MyThread12(d, "Sudhir");
+		t2.start();
+
+	}
+
+}

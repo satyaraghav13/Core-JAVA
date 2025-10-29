@@ -1,0 +1,57 @@
+import java.sql.Connection;
+import java.sql.DriverManager;
+import java.sql.SQLException;
+import java.sql.Statement;
+import java.util.Scanner;
+
+public class Test {
+
+	public static void main(String[] args) throws Exception {
+
+		String url = "jdbc:mysql://localhost:3306/salary_sheet";
+		String username = "root";
+		String password = "Raghav@123";
+
+		// Register Driver
+		Class.forName("com.mysql.cj.jdbc.Driver");
+
+		// Establish Connection
+		Connection connection = DriverManager.getConnection(url, username, password);
+
+		// Create Statement Object
+		Statement st = connection.createStatement();
+
+//		 String query = "CREATE TABLE Persons(ID INT,NAME VARCHAR(35))";
+
+		Scanner scanner = new Scanner(System.in);
+
+		System.out.print("How many records you want to insert? ");
+        int count = scanner.nextInt();  // total number of records
+        scanner.nextLine();  // consume newline
+
+        // Loop for multiple record insert
+        for (int i = 1; i <= count; i++) {
+            System.out.println("Record " + i);
+
+            System.out.print("Enter Your ID: ");
+            int id = scanner.nextInt();
+            scanner.nextLine(); // consume newline
+
+            System.out.print("Enter Name: ");
+            String name = scanner.nextLine();
+
+            // Construct Insert Query
+            String query = "INSERT INTO PERSONS VALUES(" + id + ",'" + name + "')";
+
+            // Execute Query
+            st.executeUpdate(query);
+            System.out.println("Record " + i + " saved successfully.\n");
+        }
+
+//		System.out.println("Table Created");
+		System.out.println("Record Saved");
+
+		connection.close();
+	}
+
+}

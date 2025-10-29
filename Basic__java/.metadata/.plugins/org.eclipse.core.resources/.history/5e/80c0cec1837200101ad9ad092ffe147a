@@ -1,0 +1,72 @@
+import java.sql.Connection;
+import java.sql.DriverManager;
+import java.sql.Statement;
+import java.util.Scanner;
+
+public class Test1 {
+
+    public static void main(String[] args) throws Exception {
+
+        String url = "jdbc:mysql://localhost:3306/Salary_sheet";
+        String username = "root";
+        String password = "Raghav@123";
+
+        // Register Driver
+        Class.forName("com.mysql.cj.jdbc.Driver");
+
+        // Establish Connection
+        Connection connection = DriverManager.getConnection(url, username, password);
+
+        // Create Statement Object
+        Statement st = connection.createStatement();
+    	Scanner scanner = new Scanner(System.in);
+        
+        
+        char c = 0 ;
+
+
+        do {
+            System.out.println("Choose Operation: \n 1 for Insert\n 2 for Update");
+            int choice = scanner.nextInt();
+            scanner.nextLine();
+
+            switch (choice) {
+                case 1:
+                   System.out.println("Enter ID to Insert:");
+                  int Id = scanner.nextInt();
+                 scanner.nextLine();
+                  System.out.println("Enter Name to Insert:");
+                  String Name = scanner.nextLine();
+                    String insertQuery = "INSERT INTO PERSONS VALUES(" + Id + ", '" + Name + "')";
+                    st.executeUpdate(insertQuery);
+                    System.out.println("Record Inserted Succ..........");
+                    break;
+
+                    
+                    
+                    
+                case 2:
+               System.out.println("Enter ID to Update:");
+               int updateId = scanner.nextInt();
+              scanner.nextLine(); 
+              System.out.println("Enter New Name to Update:");
+              String updateName = scanner.nextLine();
+               String updateQuery = "UPDATE PERSONS SET NAME = '" + updateName + "' WHERE ID = " + updateId;
+               st.executeUpdate(updateQuery);
+              System.out.println("Record Updated Suc........");
+                    break;
+
+                default:
+                    System.out.println("Invalid r");
+            }
+
+        }while(c=='y'|| c=='Y');
+        
+        
+        
+	      connection.close();
+
+ 
+    }
+}
+

@@ -1,0 +1,85 @@
+package Com.Servlet_classes;
+
+import java.io.FileReader;
+import java.io.IOException;
+import java.io.PrintWriter;
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.SQLException;
+import java.util.Properties;
+
+import com.mysql.cj.jdbc.MysqlDataSource;
+
+import jakarta.servlet.GenericServlet;
+import jakarta.servlet.ServletException;
+import jakarta.servlet.ServletRequest;
+import jakarta.servlet.ServletResponse;
+import jakarta.servlet.annotation.WebServlet;
+@WebServlet("/Save")
+public class SaveServlet extends GenericServlet{
+	
+	@Override
+	public void service(ServletRequest req, ServletResponse res) throws ServletException, IOException {
+		            
+		Properties pr = new Properties();
+		            
+		// Changed to a relative path
+		FileReader fr = new FileReader("db.property.txt");
+		            
+		pr.load(fr);
+		
+		String url = pr.getProperty("url");
+		String username = pr.getProperty("username");
+		String pass = pr.getProperty("password");
+		
+		MysqlDataSource ds = new MysqlDataSource();
+		
+		ds.setUrl(url);
+		ds.setPassword(pass);
+		ds.setUser(username);
+		
+		res.setContentType("text/html");
+		PrintWriter out= res.getWriter();
+		
+		String name = req.getParameter("name");
+		System.out.println(name);
+		       
+		String birth = req.getParameter("birth");    
+		System.out.println(birth); 
+		
+		String email = req.getParameter("email");    
+		System.out.println(email); 
+		       
+		String password = req.getParameter("password");
+		System.out.println(password);
+		
+		String confirm = req.getParameter("confirm");
+		System.out.println(confirm);
+		
+		// Added a null check to prevent NullPointerException
+		if(password != null && password.equals(confirm)) {
+			try {
+			Connection connection = ds.getConnection();
+			String query ="insert into register_form values(?,?,?,?)";
+			PreparedStatement ps = connection.prepareStatement(query);
+			ps.setString(1, name);
+			ps.setString(2, birth);
+			ps.setString(3, email);
+			ps.setString(4, password); 
+			
+			ps.executeUpdate();
+			out.print("Successfully register");
+			}
+			catch(SQLException e ) {
+				e.printStackTrace();
+			}
+			
+		}
+		else {
+			out.print("password Mismatch");
+		}
+	}
+	public static void main(String[] args) {
+		System.out.println("Satya");
+	}
+}

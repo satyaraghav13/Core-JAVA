@@ -1,0 +1,75 @@
+import java.sql.CallableStatement;
+import java.sql.Connection;
+import java.sql.DriverManager;
+import java.sql.PreparedStatement;
+import java.sql.Statement;
+import java.sql.Types;
+import java.util.Scanner;
+
+public class FunPRoCallable {
+
+	public static void main(String[] args) throws Exception {
+
+		String url = "jdbc:mysql://localhost:3306/salary_sheet";
+		String username = "root";
+		String password = "Raghav@123";
+
+		Class.forName("com.mysql.cj.jdbc.Driver");
+		Connection connection = DriverManager.getConnection(url, username, password);
+
+//		Scanner scanner = new Scanner(System.in);
+//
+//		System.out.println("Enter Your ID");
+//		int id = scanner.nextInt();
+//		scanner.nextLine();
+//		System.out.println("Enter Name");
+//		String name = scanner.nextLine();
+
+//		Statement st = connection.createStatement();
+//		String query = "INSERT INTO PERSONS VALUE(" + id + "," + name + "')";
+//		st.executeUpdate(query);
+
+//		String query = "INSERT INTO PERSONS VALUE(?,?)";
+//
+//		PreparedStatement ps = connection.prepareStatement(query);
+//
+//		ps.setInt(1, id);
+//		ps.setString(2, name);
+//
+//		ps.executeUpdate();
+//
+//		System.out.println("Record Saved");
+
+		// Call Stored Procedure
+
+//		CallableStatement cs = connection.prepareCall("call getName(?,?,?)");
+//
+//		cs.setInt(1, 3);
+//
+//		cs.registerOutParameter(2, Types.VARCHAR);
+//
+//		cs.registerOutParameter(3, Types.DOUBLE);
+//		
+//		cs.execute();
+//		
+//		System.out.println(cs.getString(2));
+//		System.out.println(cs.getDouble(3));
+
+	
+		
+		
+		// call Stored Function
+
+		CallableStatement cs = 
+				connection.prepareCall("  {?=call getTotalRecords()}");
+
+		cs.registerOutParameter(1, Types.INTEGER);
+
+		cs.execute();
+
+		
+		System.out.println(cs.getInt(1));
+
+	}
+
+}

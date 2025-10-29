@@ -1,0 +1,81 @@
+import java.sql.Connection;
+import java.sql.DriverManager;
+import java.sql.Statement;
+
+public class BatchProces2 {
+
+	public static void main(String[] args) throws Exception {
+
+		String url = "jdbc:mysql://localhost:3306/Salary_sheet";
+		String username = "root";
+		String password = "Raghav@123";
+
+		Class.forName("com.mysql.cj.jdbc.Driver");
+		Connection connection = 
+				DriverManager.getConnection(url, username, password);
+		
+		Statement stmt=connection.createStatement();
+		
+		
+
+        // Step 3: Batch me queries add karo
+        stmt.addBatch("INSERT INTO student VALUES(1,'Amit')");
+        stmt.addBatch("INSERT INTO student VALUES(2,'Anuj')");
+        stmt.addBatch("INSERT INTO student VALUES(3,'Pankaj')");
+
+        // Ab decide kiya ki pehle wale nahi chahiye
+        stmt.clearBatch();   // 💡 Purani 3 queries delete ho gayi
+        
+        
+
+        // Nayi queries add karo
+        stmt.addBatch("INSERT INTO student VALUES(4,'Satya')");
+        stmt.addBatch("INSERT INTO student VALUES(5,'Shibhu')");
+
+        // Step 4: Execute batch
+        stmt.executeBatch();
+
+        System.out.println("Batch executed successfully.");
+
+
+	}
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

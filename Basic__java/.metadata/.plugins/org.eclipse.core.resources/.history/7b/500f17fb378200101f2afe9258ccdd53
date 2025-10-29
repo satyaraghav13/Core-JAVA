@@ -1,0 +1,93 @@
+
+import java.sql.Connection;
+import java.sql.DriverManager;
+import java.sql.Statement;
+import java.util.Scanner;
+
+public class DeleteUpdateInsertDatabse {
+
+    public static void main(String[] args) throws Exception {
+
+        String url = "jdbc:mysql://localhost:3306/Salary_sheet";
+        String username = "root";
+        String password = "Raghav@123";
+
+        // Register Driver
+        Class.forName("com.mysql.cj.jdbc.Driver");
+
+        // Establish Connection
+        Connection connection = DriverManager.getConnection(url, username, password);
+
+        // Create Statement Object
+        Statement st = connection.createStatement();
+//        String query = "CREATE TABLE persons(ID INT,NAME VARCHAR(35))";
+    	Scanner scanner = new Scanner(System.in);
+        
+        
+        
+    	char c ;
+
+        do {
+        	
+            System.out.println("Choose Operation: \n 1 for Insert\n 2 for Update\n 3 for delete");
+            int choice = scanner.nextInt();
+         
+
+            switch (choice) {
+                case 1:
+                   System.out.println("Enter ID to Insert:");
+                  int Id = scanner.nextInt();
+                 scanner.nextLine();
+                  System.out.println("Enter Name to Insert:");
+                  String Name = scanner.nextLine();
+                    String insertQuery = "INSERT INTO Persons VALUES(" + Id + ", '" + Name + "')";
+                    st.executeUpdate(insertQuery);
+                    System.out.println("Record Inserted Succ..........");
+                    break;
+
+                    
+                    
+                    
+                case 2:
+               System.out.println("Enter ID to Update:");
+               int updateId = scanner.nextInt();
+              scanner.nextLine(); 
+              System.out.println("Enter New Name to Update:");
+              String updateName = scanner.nextLine();
+               String updateQuery = "UPDATE Persons SET NAME = '" + updateName + "' WHERE ID = " + updateId;
+               st.executeUpdate(updateQuery);
+              System.out.println("Record Updated Suc........");
+                    break;
+                    
+                    
+                    
+                    
+                case 3:
+               System.out.println("Enter ID to Delete:");
+               int deleteId = scanner.nextInt();
+              scanner.nextLine(); 
+              System.out.println("Enter New Name to Delete:");
+              String deleteName = scanner.nextLine();
+               String deleteQuery = "Delete Persons SET NAME = '" + deleteName + "' WHERE ID = " + deleteId;
+               st.executeUpdate(deleteQuery);
+              System.out.println("Record delete Suc........");
+                    break;
+
+                default:
+                    System.out.println("Invalid r");
+            }
+
+            
+            
+            System.out.println("if you want to check again ");
+            c= scanner.next().charAt(0);
+            
+        }while(c=='y'|| c=='Y');
+        
+        
+        
+	      connection.close();
+
+ 
+    }
+}

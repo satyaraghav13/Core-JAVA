@@ -1,0 +1,72 @@
+import java.sql.Connection;
+import java.sql.DriverManager;
+
+import java.sql.Statement;
+import java.util.Scanner;
+
+public class Test1 {
+
+	public static void main(String[] args) throws Exception {
+
+		String url = "jdbc:mysql://localhost:3306/Salary_sheet";
+		String username = "root";
+		String password = "Raghav@123";
+
+		// Register Driver
+		Class.forName("com.mysql.cj.jdbc.Driver");
+
+		// Establish Connection
+		Connection connection = DriverManager.getConnection(url, username, password);
+
+		// Create Statement Object
+		Statement st = connection.createStatement();
+
+//		 String query = "CREATE TABLE Attendace(ID INT,NAME VARCHAR(35))";
+		 Scanner scanner = new Scanner(System.in);
+
+
+	        do {
+	            System.out.println("Choose Operation: 1 for Insert, 2 for Update");
+	            int choice = scanner.nextInt();
+	            scanner.nextLine(); 
+
+		 
+		 switch (choice) {
+         case 1:
+             System.out.println("Enter ID to Insert:");
+             int insertId = scanner.nextInt();
+             scanner.nextLine();
+             System.out.println("Enter Name to Insert:");
+             String insertName = scanner.nextLine();
+
+             String insertQuery = "INSERT INTO PERSONS VALUE(" + insertId + ", '" + insertName + "')";
+             st.executeUpdate(insertQuery);
+             System.out.println("Record Inserted");
+             break;
+
+         case 2:
+             System.out.println("Enter ID to Update:");
+             int updateId = scanner.nextInt();
+             scanner.nextLine();
+             System.out.println("Enter New Name:");
+             String updateName = scanner.nextLine();
+
+             String updateQuery = "UPDATE PERSONS SET NAME = '" + updateName + "' WHERE ID = " + updateId;
+             st.executeUpdate(updateQuery);
+             System.out.println("Record Updated");
+             break;
+
+         default:
+             System.out.println("Invalid Choice");
+     }
+
+  
+
+
+//		System.out.println("Table Created");
+		System.out.println("Record Saved");
+
+		connection.close();
+	       
+	}
+}

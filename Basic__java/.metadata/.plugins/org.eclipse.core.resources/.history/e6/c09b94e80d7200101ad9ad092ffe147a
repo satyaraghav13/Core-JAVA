@@ -1,0 +1,46 @@
+import java.sql.Connection;
+import java.sql.DriverManager;
+import java.sql.SQLException;
+import java.sql.Statement;
+import java.util.Scanner;
+
+public class Test {
+
+	public static void main(String[] args) throws Exception {
+
+		String url = "jdbc:mysql://localhost:3306/salary_sheet";
+		String username = "root";
+		String password = "Raghav@123";
+
+		// Register Driver
+		Class.forName("com.mysql.cj.jdbc.Driver");
+
+		// Establish Connection
+		Connection connection = DriverManager.getConnection(url, username, password);
+
+		// Create Statement Object
+		Statement st = connection.createStatement();
+
+		// String query = "CREATE TABLE Persons(ID INT,NAME VARCHAR(35))";
+
+		Scanner scanner = new Scanner(System.in);
+
+		System.out.println("Enter Your ID");
+		int id = scanner.nextInt();
+		scanner.nextLine();
+		System.out.println("Enter Name");
+		String name = scanner.nextLine();
+
+		String query = "INSERT INTO PERSONS VALUE(" + id + ",'" + name + "')";
+//				"INSERT INTO PERSONS VALUE(" + id + ",\"" + name + "\")";
+
+		// Execute Query
+		st.executeUpdate(query);
+
+//		System.out.println("Table Created");
+		System.out.println("Record Saved");
+
+		connection.close();
+	}
+
+}

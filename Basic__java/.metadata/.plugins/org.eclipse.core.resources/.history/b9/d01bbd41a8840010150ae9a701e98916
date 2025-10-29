@@ -1,0 +1,36 @@
+class MyThread extends Thread {
+
+	@Override
+	public void run() {
+		
+		
+//		for exception occur krne ke liye
+//		System.out.println(10/0);
+
+		for (int i = 1; i <= 10; i++)
+			System.out.println("Sudhir");
+	}
+
+}
+
+public class Thread__2 {
+
+	public static void main(String[] args) {
+
+		
+		MyThread myThread=new MyThread();
+		myThread.run();  
+		
+		
+//	 same thread ko run kar raha bus agae 
+//		koi bhi exception occur hota hai to pura program crash hoga 
+		
+//		myThread.start();
+		
+		
+		for (int i = 1; i <= 10; i++)
+			System.out.println("Supriya");
+	
+	}
+
+}

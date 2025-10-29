@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Homepage</title>
+</head>
+<body>
+
+
+
+    <h2>Welcome to your Homepage</h2>
+    <p>Here your profile details will be shown after login.</p>
+    <a href="Logout">Logout</a>
+</body>
+</html>html>

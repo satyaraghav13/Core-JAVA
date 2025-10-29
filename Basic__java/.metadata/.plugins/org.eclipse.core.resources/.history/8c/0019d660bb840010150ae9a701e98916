@@ -1,0 +1,35 @@
+
+
+class MyThread7 extends Thread {
+
+	@Override
+	public void run() {
+		// Thread.yield();
+		for (int i = 1; i <= 10; i++) {
+			try {
+				Thread.sleep(1000, 100);
+			} catch (InterruptedException e) {
+
+			}
+			System.out.println("Sudhir");
+		}
+
+	}
+}
+
+public class Thread___7__sleep {
+
+	public static void main(String[] args) throws InterruptedException {
+
+		MyThread7 t=  new MyThread7();
+		t.start();
+		
+		t.join(5000);
+
+		for (int i = 1; i <= 10; i++) {
+			System.out.println("Raja");
+		}
+
+	}
+
+}

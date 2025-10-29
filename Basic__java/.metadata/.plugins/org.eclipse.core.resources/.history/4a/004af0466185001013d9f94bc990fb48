@@ -1,0 +1,14 @@
+
+public class Array_homogenous_data {
+
+	public static void main(String[] args) {
+		 Object ob[] = new Object[5];
+		 
+		 
+		 
+		 ob[0]=new Integer(8);
+         ob[1]=10;
+         ob[2]="satya";
+	}
+
+}

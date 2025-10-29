@@ -1,0 +1,63 @@
+import java.sql.Connection;
+import java.sql.DriverManager;
+import java.sql.Statement;
+import java.util.Scanner;
+
+public class Test1 {
+
+    public static void main(String[] args) throws Exception {
+
+        String url = "jdbc:mysql://localhost:3306/Salary_sheet";
+        String username = "root";
+        String password = "Raghav@123";
+
+        // Register Driver
+        Class.forName("com.mysql.cj.jdbc.Driver");
+
+        // Establish Connection
+        Connection connection = DriverManager.getConnection(url, username, password);
+
+        // Create Statement Object
+        Statement st = connection.createStatement();
+
+        Scanner scanner = new Scanner(System.in);
+        int choice;
+
+        do {
+            System.out.println("Choose Operation: 1 for Insert,/ln 2 for Update");
+            choice = scanner.nextInt();
+            scanner.nextLine(); // consume newline
+
+            switch (choice) {
+                case 1:
+                    System.out.println("Enter ID to Insert:");
+                    int Id = scanner.nextInt();
+                    scanner.nextLine(); // consume newline
+                    System.out.println("Enter Name to Insert:");
+                    String Name = scanner.nextLine();
+
+                    String insertQuery = "INSERT INTO PERSONS VALUES(" + Id + ", '" + Name + "')";
+                    st.executeUpdate(insertQuery);
+                    System.out.println("✅ Record Inserted Successfully.\n");
+                    break;
+
+                case 2:
+                    System.out.println("Enter ID to Update:");
+                    int updateId = scanner.nextInt();
+                    scanner.nextLine(); // consume newline
+                    System.out.println("Enter New Name to Update:");
+                    String updateName = scanner.nextLine();
+
+                    String updateQuery = "UPDATE PERSONS SET NAME = '" + updateName + "' WHERE ID = " + updateId;
+                    st.executeUpdate(updateQuery);
+                    System.out.println("✅ Record Updated Successfully.\n");
+                    break;
+
+                default:
+                    System.out.println("❌ Invalid Choice. Please enter 1 or 2.\n");
+            }
+
+        } while (true);  
+    }
+}
+

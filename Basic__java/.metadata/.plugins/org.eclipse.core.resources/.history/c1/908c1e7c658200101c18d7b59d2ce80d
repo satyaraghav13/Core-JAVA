@@ -1,0 +1,38 @@
+import java.sql.Connection;
+import java.sql.DriverManager;
+import java.sql.Statement;
+
+public class BatchProcess {
+
+	public static void main(String[] args) throws Exception {
+
+		String url = "jdbc:mysql://localhost:3306/Salary_sheet";
+		String username = "root";
+		String password = "Raghav@123";
+
+		Class.forName("com.mysql.cj.jdbc.Driver");
+		Connection connection = 
+				DriverManager.getConnection(url, username, password);
+		
+		Statement st=connection.createStatement();
+		
+		st.addBatch("DELETE FROM PERSONS WHERE ID=1");
+		st.addBatch("DELETE FROM PERSONS WHERE ID=4");
+		st.addBatch("DELETE FROM PERSONS WHERE ID=5");
+		st.addBatch("UPDATE PERSONS SET NAME='Shibhu' WHERE ID=6");
+		
+		st.executeBatch();
+		
+		
+		
+		
+//		ye pure table ko clear kar deta hai
+		st.clearBatch();
+		
+		
+		System.out.println("Success");
+		
+
+	}
+
+}

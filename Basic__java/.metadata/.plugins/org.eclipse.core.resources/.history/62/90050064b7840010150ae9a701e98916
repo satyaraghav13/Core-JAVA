@@ -1,0 +1,42 @@
+// We create a custom thread by extending the built-in Thread class.
+class MyThread extends Thread {
+
+	// The run() method contains the code that will be executed by this new thread.
+	// It's the entry point for the second thread, similar to how main() is for the main thread.
+	@Override
+	public void run() {
+
+		// This loop is the task for our custom thread ('MyThread').
+		// It will print "Sudhir" 10 times.
+		for (int i = 1; i <= 10; i++)
+			System.out.println("Sudhir");
+	}
+
+}
+
+public class Thread__1 {
+
+	// The main method is the entry point of the program and is executed by the main thread.
+	public static void main(String[] args) {
+
+		
+		// Create an instance of our custom thread class.
+		MyThread myThread = new MyThread();
+		
+		// The start() method initiates the execution of the new thread.
+		// It calls the run() method of MyThread in a separate execution path.
+		// The main thread does NOT wait for this to finish; it continues its own execution.
+		myThread.start();
+		
+		
+		// This loop is the task for the main thread.
+		// It will print "Supriya" 10 times.
+		// This loop runs concurrently with the loop in the MyThread's run() method.
+		for (int i = 1; i <= 10; i++)
+			System.out.println("Supriya");
+	
+		// Because both threads run at the same time, the output will be a mix of "Sudhir" and "Supriya".
+		// The exact order is not guaranteed and can change each time you run the program.
+	}
+
+}

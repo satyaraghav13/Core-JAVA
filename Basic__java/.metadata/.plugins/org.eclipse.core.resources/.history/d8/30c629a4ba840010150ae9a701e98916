@@ -1,0 +1,29 @@
+
+class MyThread6 extends Thread {
+
+	@Override
+	public void run() {
+		// Thread.yield();
+		for (int i = 1; i <= 10; i++) {
+			
+			}
+			System.out.println("Sudhir");
+		}
+
+	}
+
+
+public class Thread__6_yield {
+
+	public static void main(String[] args) throws InterruptedException {
+
+		MyThread6 t=  new MyThread6();
+		t.start();
+
+		for (int i = 1; i <= 10; i++) {
+			System.out.println("Raja");
+		}
+
+	}
+
+}

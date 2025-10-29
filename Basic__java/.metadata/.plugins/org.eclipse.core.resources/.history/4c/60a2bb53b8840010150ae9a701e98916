@@ -1,0 +1,13 @@
+class MyRunnable implements Runnable {
+    public void run() {
+        System.out.println("Thread 'Runnable' interface implement karke create kiya gaya hai.");
+    }
+}
+
+public class Thread__4___type___2 {
+    public static void main(String args[]) {
+        MyRunnable r1 = new MyRunnable();
+        Thread t1 = new Thread(r1);
+        t1.start(); // Thread shuru karne ke liye start() method ka use karein.
+    }
+}

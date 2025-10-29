@@ -1,0 +1,31 @@
+package Datasource;
+
+import java.io.FileInputStream;
+import java.io.InputStream;
+import java.sql.Connection;
+import java.util.Properties;
+
+import com.mysql.cj.jdbc.MysqlDataSource;
+
+public class FIve_IN_One {
+
+	public static void main(String[] args) throws Exception {
+
+		MysqlDataSource dataSource = new MysqlDataSource();
+
+		
+		InputStream in = new FileInputStream("db.property");
+
+		Properties properties = new Properties();
+		properties.load(in);
+
+		dataSource.setURL(properties.getProperty("URL"));
+		dataSource.setUser(properties.getProperty("USERNAME"));
+		dataSource.setPassword(properties.getProperty("PASSWORD"));
+		
+
+		Connection connection = dataSource.getConnection();
+
+		System.out.println(connection);
+	}
+}
